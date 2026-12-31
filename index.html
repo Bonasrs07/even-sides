@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Even Sides, a team draw demo</title>
+    <meta name="description" content="Demo: a team draw that is balanced, random, and gives the same teams to anyone who repeats it." />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body>
+    <header>
+      <p class="name">Even Sides</p>
+      <p>Demo of a team draw. The players are invented.</p>
+    </header>
+
+    <main>
+      <section class="input" aria-label="The draw">
+        <h1>Same names, same word, same teams.</h1>
+        <label for="word">The word</label>
+        <div class="word">
+          <input id="word" type="text" maxlength="60" autocomplete="off" autocapitalize="off" spellcheck="false" />
+          <button id="another" type="button">Another word</button>
+        </div>
+        <label for="list">Who plays</label>
+        <textarea id="list" rows="14" spellcheck="false" autocomplete="off" aria-describedby="how"></textarea>
+        <p id="how">One player on each line. Skill goes from 1 to 10, and “keeper” keeps the two keepers apart.</p>
+        <div id="problems" role="alert"></div>
+      </section>
+
+      <section class="result" aria-label="The teams">
+        <div class="sides">
+          <section class="orange" aria-labelledby="orange-name">
+            <h2 id="orange-name">Orange</h2>
+            <p class="points"><b id="orange-points">0</b> points</p>
+            <ul id="orange-players"></ul>
+          </section>
+          <section class="green" aria-labelledby="green-name">
+            <h2 id="green-name">Green</h2>
+            <p class="points"><b id="green-points">0</b> points</p>
+            <ul id="green-players"></ul>
+          </section>
+        </div>
+
+        <section class="proof">
+          <p id="summary" role="status"></p>
+          <div id="spread" aria-hidden="true"></div>
+          <p class="axis" aria-hidden="true">Points between the two teams</p>
+          <p class="actions">
+            <button id="copy-link" type="button">Copy the link to this draw</button>
+            <button id="copy-teams" type="button">Copy the teams as text</button>
+            <span id="copied" role="status"></span>
+          </p>
+          <p class="fingerprint">Fingerprint <code id="fingerprint"></code></p>
+        </section>
+      </section>
+    </main>
+
+    <footer>
+      <p>
+        The names stay in your browser, also when you share the link. This demo runs on Cloudflare. For production apps I use
+        Supabase and Vercel. <a href="https://github.com/Bonasrs07/even-sides">Source code</a>
+      </p>
+    </footer>
+  </body>
+</html>

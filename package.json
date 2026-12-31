@@ -1,0 +1,32 @@
+{
+  "name": "even-sides",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Demo: a team draw that is balanced, random and can be repeated by anyone",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "vite",
+    "draw": "node cli.ts",
+    "build": "tsc --noEmit && vite build",
+    "preview": "wrangler pages dev --port 4176",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:browser": "playwright test",
+    "deploy": "npm run build && wrangler pages deploy --branch main"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@fontsource/barlow": "^6.0.2",
+    "@fontsource/barlow-condensed": "^6.0.2",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.177.0"
+  }
+}

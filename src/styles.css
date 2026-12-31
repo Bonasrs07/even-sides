@@ -1,0 +1,338 @@
+/* Two training bibs. Orange and green belong to the teams and to nothing else. */
+:root {
+  color-scheme: light;
+  --orange: #ff6b2c;
+  --green: #0b5a3c;
+  --ink: #17191c;
+  --quiet: #5b6067;
+  --line: #cfd3d8;
+  --rest: #dfe2e6;
+  --condensed: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  font: 400 1.0625rem/1.5 'Barlow', system-ui, sans-serif;
+  color: var(--ink);
+  background: #fff;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+::selection {
+  background: var(--ink);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+
+header,
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 18px;
+  padding: 18px 32px;
+  color: var(--quiet);
+}
+
+.name {
+  color: var(--ink);
+  font: 800 1.75rem/1 var(--condensed);
+  letter-spacing: -0.01em;
+}
+
+main {
+  display: grid;
+  grid-template-columns: minmax(300px, 380px) minmax(0, 1fr);
+}
+
+/* What goes in */
+
+.input {
+  padding: 14px 32px 32px;
+}
+
+h1 {
+  margin-bottom: 26px;
+  font: 800 3rem/0.95 var(--condensed);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+label {
+  display: block;
+  margin: 18px 0 6px;
+  font-weight: 600;
+}
+
+input,
+textarea {
+  width: 100%;
+  border: 2px solid var(--ink);
+  border-radius: 0;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+  caret-color: var(--orange);
+}
+
+input {
+  min-height: 48px;
+  padding: 0 12px;
+  font-weight: 600;
+}
+
+textarea {
+  display: block;
+  padding: 10px 12px;
+  resize: vertical;
+}
+
+.word {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.word button {
+  border-left: 0;
+}
+
+button {
+  min-height: 48px;
+  padding: 0 16px;
+  border: 2px solid var(--ink);
+  border-radius: 0;
+  background: var(--ink);
+  color: #fff;
+  font: 600 1.0625rem/1 'Barlow', system-ui, sans-serif;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #fff;
+  color: var(--ink);
+}
+
+#how {
+  margin-top: 8px;
+  color: var(--quiet);
+  font-size: 0.9375rem;
+}
+
+#problems p {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border: 2px solid #b00020;
+  color: #8f001a;
+  font-weight: 600;
+}
+
+/* What comes out */
+
+.result[inert] {
+  opacity: 0.35;
+}
+
+.sides {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.orange,
+.green {
+  padding: 22px 28px 26px;
+}
+
+.orange {
+  background: var(--orange);
+}
+
+.green {
+  background: var(--green);
+  color: #fff;
+}
+
+.sides h2 {
+  font: 800 1.75rem/1 var(--condensed);
+}
+
+.points {
+  margin: 2px 0 14px;
+  font-weight: 600;
+}
+
+.points b {
+  font: 800 6rem/0.95 var(--condensed);
+  letter-spacing: -0.02em;
+}
+
+.sides ul {
+  padding: 0;
+  list-style: none;
+}
+
+.sides li {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 5px 0;
+  border-top: 2px solid rgb(0 0 0 / 0.2);
+  font: 600 1.625rem/1.2 var(--condensed);
+}
+
+.green li {
+  border-color: rgb(255 255 255 / 0.25);
+}
+
+.sides li span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.sides li b {
+  margin-left: auto;
+  font-weight: 800;
+}
+
+.sides em {
+  font: 600 1rem/1 'Barlow', system-ui, sans-serif;
+}
+
+.proof {
+  padding: 26px 28px 30px;
+}
+
+#summary {
+  max-width: 62ch;
+}
+
+#spread {
+  display: flex;
+  align-items: end;
+  gap: 3px;
+  height: 150px;
+  margin-top: 20px;
+}
+
+.column {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  justify-content: end;
+  min-width: 0;
+  max-width: 64px;
+  height: 100%;
+  text-align: center;
+}
+
+.bar {
+  display: block;
+  height: max(3px, calc(var(--height) * 100px));
+  background: var(--rest);
+}
+
+.in-draw .bar {
+  background: var(--ink);
+}
+
+.count {
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.difference {
+  color: var(--quiet);
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.in-draw .difference {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.axis {
+  color: var(--quiet);
+  font-size: 0.9375rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.actions button {
+  background: #fff;
+  color: var(--ink);
+}
+
+.actions button:hover {
+  background: var(--ink);
+  color: #fff;
+}
+
+.fingerprint {
+  margin-top: 16px;
+  color: var(--quiet);
+  font-size: 0.9375rem;
+}
+
+code {
+  font: 0.875rem/1.5 ui-monospace, 'Cascadia Mono', Menlo, monospace;
+  overflow-wrap: anywhere;
+}
+
+footer {
+  border-top: 1px solid var(--line);
+  font-size: 0.9375rem;
+}
+
+@media (max-width: 860px) {
+  header,
+  footer {
+    padding: 14px 16px;
+  }
+
+  main {
+    display: block;
+  }
+
+  .input {
+    padding: 8px 16px 24px;
+  }
+
+  h1 {
+    margin-bottom: 18px;
+    font-size: 2.5rem;
+  }
+
+  /* Short enough for the teams to be in sight while the word changes. */
+  textarea {
+    height: 9.5rem;
+  }
+
+  .orange,
+  .green,
+  .proof {
+    padding-inline: 16px;
+  }
+
+  .points b {
+    font-size: 4.5rem;
+  }
+
+  .sides li {
+    font-size: 1.375rem;
+  }
+}
